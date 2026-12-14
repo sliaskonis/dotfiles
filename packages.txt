@@ -1,0 +1,80 @@
+# Ubuntu 24.04 packages for this setup. install.sh installs all of them.
+# One package per line; lines starting with # are ignored.
+
+# --- i3 and what it starts ---
+i3
+i3-wm
+i3status
+i3lock
+suckless-tools
+xss-lock
+dex
+dunst
+libnotify-bin
+lxpolkit
+network-manager-gnome
+
+# --- Bar, launcher, wallpaper, screens ---
+polybar
+rofi
+feh
+arandr
+autorandr
+
+# --- Keys: brightness, media, volume, screenshots ---
+brightnessctl
+playerctl
+pavucontrol
+pulseaudio-utils
+flameshot
+
+# --- X tools the scripts use (xrandr, xset, xprop, xinput) ---
+x11-xserver-utils
+x11-utils
+xinput
+python3
+
+# --- Look: fonts, dark mode for browsers ---
+fonts-dejavu-core
+fonts-noto-core
+xdg-desktop-portal-gtk
+
+# --- Terminal tools (kitty itself comes from its own installer) ---
+fish
+fzf
+btop
+fdclone
+wmctrl
+curl
+
+# --- To build picom 13 from source (picom/build-picom.sh) ---
+build-essential
+git
+cmake
+pkg-config
+meson
+ninja-build
+uthash-dev
+libconfig-dev
+libdbus-1-dev
+libegl-dev
+libev-dev
+libgl-dev
+libepoxy-dev
+libpcre2-dev
+libpixman-1-dev
+libx11-xcb-dev
+libxext-dev
+libxcb1-dev
+libxcb-composite0-dev
+libxcb-damage0-dev
+libxcb-dpms0-dev
+libxcb-glx0-dev
+libxcb-image0-dev
+libxcb-present-dev
+libxcb-randr0-dev
+libxcb-render0-dev
+libxcb-render-util0-dev
+libxcb-shape0-dev
+libxcb-util-dev
+libxcb-xfixes0-dev
