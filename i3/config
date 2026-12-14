@@ -35,7 +35,8 @@ exec_always --no-startup-id ~/.fehbg
 
 # --- Apps --------------------------------------------------------------
 bindsym $mod+Return exec kitty
-bindsym $mod+d exec --no-startup-id rofi -modi drun,run -show drun
+# Quoted: in key bindings i3 splits commands at commas.
+bindsym $mod+d exec --no-startup-id "rofi -modi drun,run -show drun"
 bindsym $mod+Tab exec --no-startup-id rofi -show window
 bindsym Print exec --no-startup-id flameshot gui
 bindsym $mod+l exec --no-startup-id loginctl lock-session
