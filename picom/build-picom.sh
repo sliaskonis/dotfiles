@@ -11,6 +11,11 @@ set -euo pipefail
 VERSION="${1:-v13}"
 SRC="$HOME/.local/src/picom"
 
+# Use Ubuntu's own build tools: a newer cmake from conda (or similar) earlier in
+# PATH can't build the libconfig that picom downloads ("Compatibility with
+# CMake < 3.5 has been removed").
+export PATH="/usr/bin:$PATH"
+
 if [ -d "$SRC/.git" ]; then
     git -C "$SRC" fetch --depth 1 origin tag "$VERSION"
     git -C "$SRC" checkout --quiet "$VERSION"

@@ -2,15 +2,11 @@
 # One package per line; lines starting with # are ignored.
 
 # --- i3 and what it starts ---
-i3
 i3-wm
-i3status
 i3lock
-suckless-tools
 xss-lock
 dex
 dunst
-libnotify-bin
 lxpolkit
 network-manager-gnome
 
@@ -21,30 +17,25 @@ feh
 arandr
 autorandr
 
-# --- Keys: brightness, media, volume, screenshots ---
+# --- Keys: volume, brightness, media, screenshots ---
+pulseaudio-utils
+pavucontrol
 brightnessctl
 playerctl
-pavucontrol
-pulseaudio-utils
 flameshot
 
-# --- X tools the scripts use (xrandr, xset, xprop, xinput) ---
+# --- X tools the scripts use (xrandr, xset, xprop) ---
 x11-xserver-utils
 x11-utils
-xinput
 python3
 
-# --- Look: fonts, dark mode for browsers ---
+# --- Fonts used by the bar ---
 fonts-dejavu-core
 fonts-noto-core
-xdg-desktop-portal-gtk
 
-# --- Terminal tools (kitty itself comes from its own installer) ---
+# --- Shell (kitty itself comes from its own installer, fish plugins from fisher) ---
 fish
 fzf
-btop
-fdclone
-wmctrl
 curl
 
 # --- To build picom 13 from source (picom/build-picom.sh) ---

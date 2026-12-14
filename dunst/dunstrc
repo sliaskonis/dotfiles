@@ -1,0 +1,54 @@
+# Notifications (dunst). They don't pop up: each one is shown as a line of text
+# in the middle of polybar for a few seconds (see [to-polybar] at the bottom).
+# Win+n, or a click on that text, shows the last one again as a small popup,
+# styled below. All options: man 5 dunst, or https://dunst-project.org/documentation/
+#
+# After changing this file: pkill dunst (it starts again by itself with the
+# next notification).
+
+[global]
+    # Popups (Win+n) appear on the screen you're working on, under the bar.
+    follow = keyboard
+    origin = top-right
+    offset = 10x34
+    width = (250, 450)
+    notification_limit = 3
+    gap_size = 6
+
+    # Same font and colors as polybar.
+    font = DejaVu Sans Mono 10
+    background = "#1e1e2e"
+    foreground = "#cdd6f4"
+    frame_width = 1
+    frame_color = "#7f849c"
+    corner_radius = 6
+    padding = 8
+    horizontal_padding = 12
+
+    # Text only: title in bold, then the message.
+    icon_position = off
+    markup = full
+    format = "<b>%s</b>\n%b"
+
+    # Needed so the [to-polybar] script below runs even though nothing pops up.
+    always_run_script = true
+
+[urgency_low]
+    timeout = 5
+
+[urgency_normal]
+    timeout = 8
+
+[urgency_critical]
+    frame_color = "#f38ba8"
+    timeout = 0
+
+# Every notification: don't pop up, show it in polybar instead. Dunst still keeps
+# it in its history (Win+n shows the last one). To let one app pop up again,
+# add a rule after this one, e.g.:
+#   [let-slack-pop-up]
+#       appname = Slack
+#       skip_display = false
+[to-polybar]
+    skip_display = true
+    script = ~/.config/polybar/notify.py

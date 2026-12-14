@@ -1,9 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Settings
-Comment=GNOME Settings inside i3: Wi-Fi, Bluetooth, sound, printers
-Exec=env XDG_CURRENT_DESKTOP=GNOME gnome-control-center
-Icon=org.gnome.Settings
-Categories=Settings;
-Keywords=wifi;network;bluetooth;sound;audio;printer;control;
-NotShowIn=GNOME;

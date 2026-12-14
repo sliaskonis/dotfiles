@@ -7,7 +7,7 @@ window property, but i3 doesn't. This script sets it on every window and keeps
 it up to date (borders appear and disappear as windows open and close, because
 of `hide_edge_borders smart`).
 
-i3 starts it at login (see the "Looks" section of ~/.config/i3/config).
+i3 starts it at login (see ~/.config/i3/config).
 """
 import fcntl
 import json
