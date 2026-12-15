@@ -10,12 +10,10 @@ dunst
 lxpolkit
 network-manager-gnome
 
-# --- Bar, launcher, wallpaper, screens ---
+# --- Bar, launcher, wallpaper ---
 polybar
 rofi
 feh
-arandr
-autorandr
 
 # --- Keys: volume, brightness, media, screenshots ---
 pulseaudio-utils
@@ -24,7 +22,7 @@ brightnessctl
 playerctl
 flameshot
 
-# --- X tools the scripts use (xrandr, xset, xprop) ---
+# --- X tools the scripts use (xset, xrdb, xprop) ---
 x11-xserver-utils
 x11-utils
 python3

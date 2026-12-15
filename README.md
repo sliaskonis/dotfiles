@@ -29,7 +29,7 @@ Don't want a part? Delete its folder here: the installer skips anything that's m
 
 | Folder | Goes to | What it is |
 |---|---|---|
-| `i3/` | `~/.config/i3/` | Window manager. `config` is the main file; `monitors.sh` arranges screens and starts the bars; `frame-extents.py` lets picom round the window borders |
+| `i3/` | `~/.config/i3/` | Window manager. `config` is the main file; `frame-extents.py` lets picom round the window borders |
 | `polybar/` | `~/.config/polybar/` | The bar at the top of each screen. `launch.sh` starts one per screen; `notify.py` shows notifications in the middle of the bar |
 | `dunst/` | `~/.config/dunst/dunstrc` | Notifications: instead of popping up, each one shows in the bar for a few seconds. Win+n shows the last one in full |
 | `picom/` | `~/.config/picom/picom.conf` | Compositor: shadows, fades, animations, rounded corners, transparency. `build-picom.sh` builds picom 13 |
@@ -41,12 +41,11 @@ Don't want a part? Delete its folder here: the installer skips anything that's m
 
 Things that differ between computers stay out of the dotfiles:
 
-- **Keyboard layouts, workspaces on a given screen, extra keys:** put them in `~/.config/i3/config.d/local.conf` (any `*.conf` there is loaded at the end of the i3 config). For example:
+- **i3 settings for this computer** (keyboard layouts, extra keys, a script that sets up the screens...): put them in `~/.config/i3/config.d/local.conf` (any `*.conf` there is loaded at the end of the i3 config). For example:
   ```
-  exec_always --no-startup-id setxkbmap -layout us,gr -option grp:alt_shift_toggle
-  workspace 1 output DP-1
+  exec_always --no-startup-id setxkbmap -layout us,de -option grp:alt_shift_toggle
   ```
-- **Screens:** every connected screen is turned on. For a fixed layout (say a monitor at home with the laptop screen off), arrange the screens with `arandr`, then run `autorandr --save home`. It's used from then on whenever those screens are connected (also on Win+p).
+- **Screens and scaling:** not set up by the dotfiles: X turns on the screens it finds. On a HiDPI screen, set X's text size, e.g. `Xft.dpi: 192` for 2x (in `~/.Xresources`, or from a script in `local.conf`); the bar, rofi and most apps follow it, and `xrandr --dpi 192` makes rofi follow it too.
 - **Wallpaper:** `feh --bg-fill /path/to/picture.jpg`. It's remembered in `~/.fehbg`.
 - **Battery:** on a computer without one, remove `battery` from the `modules-right` lines in `~/.config/polybar/config.ini`.
 
@@ -70,11 +69,10 @@ Things that differ between computers stay out of the dotfiles:
 | Win+Space | Jump between floating and tiled windows |
 | Win+r | Resize mode (arrows, then Enter) |
 | Win+Shift+minus / Win+minus | Hide window in scratchpad / show it |
-| Win+p | Re-arrange screens (after plugging in a monitor) |
 | Win+l | Lock screen (also locks by itself after 5 min) |
 | Win+n | Show the last notification in full (again for older ones) |
 | Print | Screenshot (flameshot) |
-| Win+Shift+r | Restart i3 (keeps windows; reapplies screens and wallpaper) |
+| Win+Shift+r | Restart i3 (keeps windows; reruns its startup commands) |
 | Win+Shift+c | Reload i3 config only |
 | Win+Shift+e | Log out of i3 |
 

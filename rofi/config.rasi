@@ -1,1 +1,6 @@
+/* dpi 0: size text for the X screen's resolution: 96 unless the computer
+   sets another for scaling (xrandr --dpi). */
+configuration {
+    dpi: 0;
+}
 @theme "squared-everforest"

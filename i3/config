@@ -2,8 +2,8 @@
 # Win+Shift+r restarts i3 in place (windows stay put) and reruns the
 # exec_always lines; Win+Shift+c only reloads keys and settings.
 #
-# Settings for one computer only (keyboard layouts, workspaces pinned to a
-# screen...) go in ~/.config/i3/config.d/*.conf, which is loaded at the end.
+# Settings for one computer only (screens, keyboard layouts...) go in
+# ~/.config/i3/config.d/*.conf, which is loaded at the end.
 
 # Win key ("Super") is the main modifier.
 set $mod Mod4
@@ -19,10 +19,8 @@ exec --no-startup-id lxpolkit
 exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 exec --no-startup-id xset s 300
 
-# Screens, then one polybar per screen (see ~/.config/i3/monitors.sh).
-# Win+p runs it again, e.g. after plugging in a monitor.
-exec_always --no-startup-id ~/.config/i3/monitors.sh
-bindsym $mod+p exec --no-startup-id ~/.config/i3/monitors.sh
+# One polybar per screen.
+exec_always --no-startup-id ~/.config/polybar/launch.sh
 
 # Compositor (picom 13, built by install.sh into ~/.local/bin), and the helper
 # that lets it draw window borders around rounded corners.
@@ -176,6 +174,5 @@ gaps outer 1
 
 # --- This computer only ------------------------------------------------
 # Not part of the dotfiles: e.g. ~/.config/i3/config.d/local.conf with
-#   exec_always --no-startup-id setxkbmap -layout us,gr -option grp:alt_shift_toggle
-#   workspace 1 output DP-1
+#   exec_always --no-startup-id setxkbmap -layout us,de -option grp:alt_shift_toggle
 include ~/.config/i3/config.d/*.conf

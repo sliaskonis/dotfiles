@@ -1,5 +1,6 @@
 /* ROFI SQUARED THEME USING THE EVERFOREST PALETTE  */
 /* Author: Newman Sanchez (https://github.com/newmanls) */
+/* Sizes in em (relative to the font), so they grow with the screen scaling. */
 
 * {
     font:   "FiraCode Nerd Font Medium 12";
@@ -21,14 +22,14 @@
 
 window {
     location:   center;
-    width:      480;
+    width:      24em;
 
     background-color:   @bg0;
 }
 
 inputbar {
-    spacing:    8px;
-    padding:    8px;
+    spacing:    0.4em;
+    padding:    0.4em;
 
     background-color:   @bg1;
 }
@@ -42,12 +43,12 @@ prompt {
 }
 
 textbox {
-    padding:            8px;
+    padding:            0.4em;
     background-color:   @bg1;
 }
 
 listview {
-    padding:    4px 0;
+    padding:    0.2em 0;
     lines:      8;
     columns:    1;
 
@@ -55,8 +56,8 @@ listview {
 }
 
 element {
-    padding:    8px;
-    spacing:    8px;
+    padding:    0.4em;
+    spacing:    0.4em;
 }
 
 element normal normal {

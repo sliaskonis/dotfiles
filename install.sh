@@ -58,7 +58,6 @@ else
 fi
 
 put i3/config                    "$C/i3/config"
-put i3/monitors.sh               "$C/i3/monitors.sh"
 put i3/frame-extents.py          "$C/i3/frame-extents.py"
 put "$TMP/polybar-config.ini"    "$C/polybar/config.ini"
 put polybar/launch.sh            "$C/polybar/launch.sh"
@@ -69,7 +68,7 @@ put rofi/config.rasi             "$C/rofi/config.rasi"
 put rofi/themes/squared-everforest.rasi "$HOME/.local/share/rofi/themes/squared-everforest.rasi"
 put kitty/kitty.conf             "$C/kitty/kitty.conf"
 put kitty/current-theme.conf     "$C/kitty/current-theme.conf"
-for f in "$C/i3/monitors.sh" "$C/i3/frame-extents.py" "$C/polybar/launch.sh" "$C/polybar/notify.py"; do
+for f in "$C/i3/frame-extents.py" "$C/polybar/launch.sh" "$C/polybar/notify.py"; do
     [ -e "$f" ] && chmod +x "$f"
 done
 
@@ -112,6 +111,6 @@ Next:
   1. Log out. On the login screen click your name, then the gear icon at the
      bottom right, choose "i3", and log in.
   2. Wallpaper: feh --bg-fill /path/to/picture.jpg (remembered from then on).
-  3. Settings for this computer only (keyboard layouts, a fixed screen
-     layout...): see "This computer only" in README.md.
+  3. Settings for this computer only (screens, keyboard layouts...): see
+     "This computer only" in README.md.
 EOF
